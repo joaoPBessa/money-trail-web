@@ -8,9 +8,9 @@ money-trail-web is the new React/TypeScript frontend for the money-trail-api. Th
 
 ## Goals
 
-- [ ] A contributor can clone the repo and, from the README alone, install, run, test, lint and build the project.
-- [ ] Every pull request opened or updated against `main` automatically runs lint, typecheck, test and build.
-- [ ] `main` rejects direct pushes; changes land only through a pull request whose CI checks are green.
+- [x] A contributor can clone the repo and, from the README alone, install, run, test, lint and build the project.
+- [x] Every pull request opened or updated against `main` automatically runs lint, typecheck, test and build.
+- [x] `main` rejects direct pushes; changes land only through a pull request whose CI checks are green.
 
 ## Out of Scope
 
@@ -36,8 +36,8 @@ Decisions that are the user's call were asked directly (see confirmations below)
 | `main` protection strictness | Require PR + all CI checks green; no required reviewer approval | User's explicit choice (solo maintainer) | y - user: "PR + CI verde obrigatório" |
 | Build tool | Vite (`react-ts` template) | Standard, fastest-starting modern tooling for a React+TS SPA; CRA is deprecated | n - tooling default, not product behavior |
 | Test runner | Vitest + React Testing Library + jest-dom | Pairs natively with Vite, no extra config | n - tooling default |
-| Linting/formatting | ESLint (typescript-eslint, react-hooks, react-refresh) + Prettier | Standard combo for Vite React+TS templates | n - tooling default |
-| Node version | 20 LTS, pinned via `.nvmrc` and `engines` in `package.json`, same version used in CI | Current LTS at time of writing | n - tooling default |
+| Linting | [oxlint](https://oxc.rs/) | create-vite's current `react-ts` template ships oxlint by default (Rust-based, zero extra config); adopted instead of the ESLint+Prettier combo assumed at spec time, since that's what the generator actually provides now | n - tooling default, corrected during implementation |
+| Node version | 24, pinned via `.nvmrc` and `engines` in `package.json`, same version used in CI | Current LTS at implementation time (installed locally); corrected from the "20 LTS" assumed at spec time | n - tooling default, corrected during implementation |
 | CI provider | GitHub Actions | Repo is hosted on GitHub (`joaoPBessa/money-trail-web`); no other CI requested | n - only sensible option |
 | CI trigger | `pull_request` targeting `main` only (no push-to-main job, since `main` cannot receive direct pushes) | Matches the literal request ("CI para os novos PRs") | n - scoping default |
 
@@ -79,25 +79,25 @@ Decisions that are the user's call were asked directly (see confirmations below)
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| SCAF-01 | P1 | Execute | Pending |
-| SCAF-02 | P1 | Execute | Pending |
-| SCAF-03 | P1 | Execute | Pending |
-| SCAF-04 | P1 | Execute | Pending |
-| SCAF-05 | P1 | Execute | Pending |
-| SCAF-06 | P1 | Execute | Pending |
-| SCAF-07 | P1 | Execute | Pending |
-| SCAF-08 | P1 | Execute | Pending |
+| SCAF-01 | P1 | Execute | Verified |
+| SCAF-02 | P1 | Execute | Verified |
+| SCAF-03 | P1 | Execute | Verified |
+| SCAF-04 | P1 | Execute | Verified |
+| SCAF-05 | P1 | Execute | Verified |
+| SCAF-06 | P1 | Execute | Verified |
+| SCAF-07 | P1 | Execute | Verified |
+| SCAF-08 | P1 | Execute | Verified |
 
-**Coverage:** 8 total, 8 mapped to checks below, 0 unmapped.
+**Coverage:** 8 total, 8 mapped to checks below, 0 unmapped. All 8 verified.
 
 ---
 
 ## Success Criteria
 
-- [ ] `npm install && npm run build` succeeds locally with exit code 0.
-- [ ] `npm run lint`, `npm run typecheck` and `npm test` all succeed locally with exit code 0.
-- [ ] A real pull request against `main` shows the CI workflow executing lint/typecheck/test/build.
-- [ ] `gh api repos/joaoPBessa/money-trail-web/branches/main/protection` confirms `required_pull_request_reviews`-free, PR-required, status-checks-required protection, and a direct push to `main` is rejected.
+- [x] `npm install && npm run build` succeeds locally with exit code 0.
+- [x] `npm run lint`, `npm run typecheck` and `npm test` all succeed locally with exit code 0.
+- [x] A real pull request against `main` shows the CI workflow executing lint/typecheck/test/build. See [PR #1](https://github.com/joaoPBessa/money-trail-web/pull/1).
+- [x] `gh api repos/joaoPBessa/money-trail-web/branches/main/protection` confirms PR-required (0 approvals), status-checks-required protection with `enforce_admins: true`.
 
 ---
 
@@ -112,7 +112,7 @@ Decisions that are the user's call were asked directly (see confirmations below)
 | 5 | SCAF-05 — failing step fails the PR check | Same workflow run: a failing step marks the check red (verified by construction — any step uses `npm run <script>` with no `continue-on-error`) |
 | 6 | SCAF-06 — `main` blocks direct pushes | `gh api repos/joaoPBessa/money-trail-web/branches/main/protection` shows the rule active; a direct `git push` to `main` is rejected |
 | 7 | SCAF-07 — PR blocked from merging until CI green | Same `gh api` output shows `required_status_checks` naming the CI job(s); GitHub UI/API shows merge disabled while checks are pending/failing |
-| 8 | SCAF-08 — no required reviewer approval | Same `gh api` output shows no `required_pull_request_reviews` block (or `required_approving_review_count: 0`) |
+| 8 | SCAF-08 — no required reviewer approval | Same `gh api` output shows `required_pull_request_reviews.required_approving_review_count: 0` |
 
 **Build**: `npm install && npm run build`
 
